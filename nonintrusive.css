@@ -1,0 +1,332 @@
+.visual-refresh {
+  --custom-app-panels-height: 0px !important;
+  --titlebar-h: 32px;
+  --guilds-w: 72px;
+  --channels-w: 300px;
+  --accent-edge: rgba(168, 85, 247, 0.75);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.visual-refresh [class^="base_"] [class^="content_"] > [class^="sidebar_"] {
+  position: fixed !important;
+  inset: var(--titlebar-h) auto 0 0 !important;
+  width: 14px !important;
+  height: calc(100vh - var(--titlebar-h)) !important;
+  z-index: 999 !important;
+  overflow: visible !important;
+  border-left: 2px solid var(--accent-edge) !important;
+  box-shadow: none !important;
+  transition: border-color 0.25s ease;
+}
+
+.visual-refresh [class^="base_"] [class^="content_"] > [class^="sidebar_"]:hover {
+  width: calc(var(--guilds-w) + var(--channels-w)) !important;
+  border-left-color: transparent !important;
+}
+
+.visual-refresh [class^="base_"] [class^="content_"] nav[class*="guilds"],
+.visual-refresh [class^="base_"] [class^="content_"] [class^="sidebarList_"] {
+  position: fixed !important;
+  top: var(--titlebar-h) !important;
+  bottom: 0 !important;
+  height: calc(100vh - var(--titlebar-h)) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  filter: drop-shadow(16px 16px 16px #0005);
+  transition: transform 0.25s var(--ease-out-quart), opacity 0.25s var(--ease-out-quart);
+}
+
+.visual-refresh [class^="base_"] [class^="content_"] nav[class*="guilds"] {
+  left: 0 !important;
+  width: var(--guilds-w) !important;
+  z-index: 1000 !important;
+  transform: translateX(-100%);
+}
+
+.visual-refresh [class^="base_"] [class^="content_"] [class^="sidebarList_"] {
+  left: var(--guilds-w) !important;
+  width: var(--channels-w) !important;
+  container-type: unset;
+  z-index: 999 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  transform: translateX(calc(-1 * (var(--guilds-w) + var(--channels-w))));
+}
+
+.visual-refresh [class^="base_"] [class^="content_"] > [class^="sidebar_"]:hover nav[class*="guilds"],
+.visual-refresh [class^="base_"] [class^="content_"] nav[class*="guilds"]:hover,
+.visual-refresh [class^="base_"] [class^="content_"] > [class^="sidebar_"]:hover [class^="sidebarList_"],
+.visual-refresh [class^="base_"] [class^="content_"] [class^="sidebarList_"]:hover {
+  transform: translateX(0);
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.visual-refresh [class^="sidebarResizeHandle_"],
+.visual-refresh [class^="tooltip_"] {
+  display: none;
+}
+
+.visual-refresh [class^="sidebarList_"] > *,
+.visual-refresh [class^="sidebarList_"] nav[class*="container_"],
+.visual-refresh [class^="sidebarList_"] [class^="container__"],
+.visual-refresh [class^="sidebarList_"] [class*="privateChannels_"],
+.visual-refresh [class^="sidebarList_"] [class*="scroller_"] {
+  height: 100% !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.visual-refresh [class^="sidebarList_"] [class*="scroller_"] {
+  padding-bottom: 16px !important;
+}
+
+.visual-refresh [class^="bottom__"] {
+  bottom: 0 !important;
+}
+
+.visual-refresh [class^="base_"] [class^="content_"] > [class^="page_"],
+.visual-refresh [class^="base_"] [class^="content_"] > [class^="chat_"] {
+  padding-left: 10px !important;
+}
+
+.visual-refresh [class^="panels_"] {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  width: 56px;
+  height: 56px;
+  z-index: 1001;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 12px;
+  transition: width 0.35s var(--ease-out-quart), height 0.35s var(--ease-out-quart);
+}
+
+.visual-refresh [class^="panels_"]:hover {
+  width: 350px !important;
+  height: auto !important;
+  z-index: 9999;
+  overflow: visible;
+}
+
+.visual-refresh [class^="panels_"] [class^="container__"] {
+  height: 100%;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0;
+  transition: padding 0.3s var(--ease-out-quart), gap 0.3s var(--ease-out-quart);
+}
+
+.visual-refresh [class^="panels_"]:hover [class^="container__"] {
+  padding: 0 10px !important;
+  gap: 8px;
+  justify-content: space-between !important;
+}
+
+.visual-refresh [class^="panels_"] [class*="avatarWrapper"] {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: unset !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+.visual-refresh [class^="panels_"]:hover [class*="avatarWrapper"] {
+  width: auto !important;
+  justify-content: flex-start !important;
+}
+
+.visual-refresh [class^="panels_"]:not(:hover) [class*="avatarWrapper"] [class*="avatar_"],
+.visual-refresh [class^="panels_"]:not(:hover) [class*="avatarWrapper"] [class*="avatar_"] svg {
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 auto !important;
+}
+
+.visual-refresh [class^="panels_"]:not(:hover) [class*="avatarWrapper"] [class*="avatar_"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.visual-refresh [class^="panels_"] [class^="nameTag_"],
+.visual-refresh [class^="panels_"] [class*="buttons_"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  transition: opacity 0.25s var(--ease-out-quart), visibility 0.25s ease;
+}
+
+.visual-refresh [class^="panels_"] [class^="nameTag_"] {
+  position: absolute !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.visual-refresh [class^="panels_"]:hover [class^="nameTag_"] {
+  position: static !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 220px !important;
+  overflow: visible !important;
+  margin: 0 4px 0 8px !important;
+  flex: 1 0 auto !important;
+}
+
+.visual-refresh [class^="panels_"]:hover [class^="nameTag_"] * {
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  white-space: nowrap !important;
+}
+
+.visual-refresh [class^="panels_"]:hover [class*="buttons_"] {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  width: auto !important;
+  max-width: 140px !important;
+  flex: 0 0 auto !important;
+}
+
+.visual-refresh [class^="panels_"] > [class^="wrapper_"] {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.visual-refresh [class^="panels_"]:hover > [class^="wrapper_"] {
+  max-height: 200px !important;
+}
+
+.visual-refresh:has(nav[class*="guilds"] [class*="numberBadge_"]) [class^="channelTextArea_"] [class*="buttons_"] {
+  position: relative !important;
+}
+
+.visual-refresh:has(nav[class*="guilds"] [class*="numberBadge_"]) [class^="channelTextArea_"] [class*="buttons_"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f23f43;
+  box-shadow: 0 0 8px 2px rgba(242, 63, 67, 0.8), 0 0 14px 3px rgba(242, 63, 67, 0.4);
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0 8px 0 4px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"],
+.user-profile-sidebar,
+[class^="nowPlayingColumn_"] {
+  position: fixed !important;
+  inset: var(--titlebar-h) 0 0 auto !important;
+  height: calc(100vh - var(--titlebar-h)) !important;
+  z-index: 999;
+  filter: drop-shadow(-16px -16px 16px #0005);
+  transition: transform 0.35s var(--ease-out-quart);
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"] {
+  transform: translateX(calc(100% - 14px));
+}
+
+.user-profile-sidebar {
+  transform: translateX(330px);
+}
+
+[class^="nowPlayingColumn_"] {
+  transform: translateX(405px);
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"]:hover,
+.user-profile-sidebar:hover,
+[class^="nowPlayingColumn_"]:hover {
+  transform: translateX(0);
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"] [class*="members_"] {
+  height: 100% !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"] [class^="avatarDecorationContainer__"],
+.user-profile-sidebar [class*="profileEffects"] {
+  display: none !important;
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"]:hover [class^="avatarDecorationContainer__"],
+.user-profile-sidebar:hover [class*="profileEffects"] {
+  display: initial !important;
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"]::before,
+.user-profile-sidebar::before,
+[class^="nowPlayingColumn_"]::before {
+  content: "";
+  position: fixed;
+  inset: var(--titlebar-h) 0 auto auto;
+  width: 2px;
+  height: calc(100vh - var(--titlebar-h));
+  background: linear-gradient(to bottom, transparent, var(--accent-edge) 50%, transparent);
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.visual-refresh [class*="container"] [class*="membersWrap"]:hover::before,
+.user-profile-sidebar:hover::before,
+[class^="nowPlayingColumn_"]:hover::before {
+  opacity: 0;
+}
+
+[class^="channelTextArea_"] {
+  margin-left: 54px !important;
+  width: calc(100% - 54px) !important;
+  flex: 1 1 auto;
+}
+
+[class^="channelTextArea_"] [aria-label*="gift" i],
+[class^="channelTextArea_"] [aria-label*="sticker" i],
+[class^="channelTextArea_"] [aria-label*="apps" i],
+[class^="channelTextArea_"] [class*="app-launcher-entrypoint"],
+[class^="channelTextArea_"] div:has(> [aria-label*="gift" i]),
+[class^="channelTextArea_"] div:has(> [aria-label*="sticker" i]),
+[class^="channelTextArea_"] div:has(> [aria-label*="apps" i]) {
+  display: none !important;
+}
+
+[class^="messagesWrapper_"] [class^="scroller_"] {
+  right: 0 !important;
+}
+
+[class^="messageContent_"],
+[class^="blockquoteContainer_"],
+[class^="blockquoteContainer_"] blockquote {
+  max-width: none !important;
+  width: auto !important;
+}
+
+[class^="messageContent_"] {
+  font-weight: 500;
+}
