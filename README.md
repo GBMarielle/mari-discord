@@ -8,19 +8,19 @@ I made this because I wanted it badly and it bugged me that no one had done it y
 
 ## Features
 
-- **Hidden DM & Server List** with a less ignorable ping indicator:
+- **Hid the sticker, gift and apps button indefinitely,** now with a less ignorable ping indicator:
 
   <img width="674" height="562" alt="1" src="https://github.com/user-attachments/assets/f8ec8782-9a19-4e70-90fd-e588cb1a3740" />
 
-- **Hover to Reveal** — just hover on the left side to show your DM list and servers:
+- **To reveal DM & Server List,** just hover on the left side:
 
   <img width="674" height="562" alt="2" src="https://github.com/user-attachments/assets/e96b0793-b3cb-475d-8122-a2a4973479bd" />
 
-- **Full Profile Card on Hover** — hovering on your profile picture displays your card in full:
+- Hovering on your profile picture displays your card in full:
 
   <img width="674" height="562" alt="3" src="https://github.com/user-attachments/assets/2757cf5a-fc75-4363-a8c2-d07376b1c9c0" />
 
-- **Clean State** — here's how it looks after reading all your pings:
+- Here's how it looks after reading all your pings:
 
   <img width="674" height="562" alt="4" src="https://github.com/user-attachments/assets/61b05e77-b947-4caa-acdd-6c4a4f4a9bbf" />
 
